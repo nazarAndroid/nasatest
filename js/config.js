@@ -22,7 +22,8 @@ const state = {
     pageSize: 25,         // Client-side slice
     total: 0,             // NASA total hits if provided
     loading: false,       // Loading state
-    error: ""             // Error messages
+    error: "",             // Error messages
+    favMap: {},
 };
 
 // Toast notification helper
@@ -52,6 +53,8 @@ const toast = {
         }).showToast();
     }
 };
+
+function norm(s){ return (s ?? '').toString().trim().toLowerCase(); }
 
 // Helper functions
 function showLoader() {

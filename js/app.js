@@ -17,6 +17,7 @@ async function checkSession() {
             state.user = data.session.user;
             state.user_id = data.session.user.id;
             state.access_token = data.session.access_token;
+            await api.refreshFavorites();
         }
     } catch (error) {
         console.error('Auth error:', error);
@@ -38,10 +39,12 @@ supa.auth.onAuthStateChange((event, session) => {
         state.user = session.user;
         state.user_id = session.user.id;
         state.access_token = session.access_token;
+        api.refreshFavorites();
     } else if (event === 'SIGNED_OUT') {
         state.user = null;
         state.user_id = '';
         state.access_token = '';
+        state.favMap = {};
         
         // Redirect to login if on a protected page
         const currentRoute = router.routes[router.currentRoute];
